@@ -1,36 +1,111 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Кабинет покупателя — прототип B2B-портала
 
-## Getting Started
+Прототип личного кабинета покупателя для оптового поставщика труб и фитингов.
+Покупатель видит состояние своей заявки, понимает, что происходит с каждой позицией,
+и может скачать и оплатить счёт на уже подобранные товары, не дожидаясь завершения
+подбора остальных.
 
-First, run the development server:
+**Демо:** ссылка на работающую версию будет добавлена после публикации.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Скриншоты
+
+| Десктоп — первый экран | Десктоп — состав заявки |
+| --- | --- |
+| ![Первый экран](docs/screenshots/final-desktop-partial-first.png) | ![Состав заявки](docs/screenshots/final-desktop-partial-full.png) |
+
+| Мобильная версия | Раскрытые реквизиты и этапы |
+| --- | --- |
+| ![Мобильная версия](docs/screenshots/final-mobile-partial-first.png) | ![Раскрытия](docs/screenshots/desktop-disclosures.png) |
+
+## Пользовательский сценарий
+
+Покупатель отправил заявку на 10 позиций. Менеджер подбирает товары по одному.
+Ключевое продуктовое решение прототипа: **покупатель может получить и оплатить счёт
+за девять подобранных позиций, пока обработка десятой продолжается.**
+
+Статусы разнесены осознанно:
+
+- **Статус обработки** относится ко всей заявке (получена → подбираем → предложение
+  готово частично/полностью → к отгрузке → отгружена).
+- **Статус оплаты** относится к конкретному счёту (ожидает оплаты / оплачен).
+- **Статус позиции** — к каждой строке: подобрана или в подборе.
+
+## Демо-сценарии
+
+Приложение показывает одну и ту же заявку в четырёх состояниях. Переключатель —
+в правом верхнем углу либо прямые ссылки:
+
+| Сценарий | Ссылка | Что показывает |
+| --- | --- | --- |
+| Заявка получена | `/?demo=received` | 0 из 10 позиций, счёта ещё нет |
+| Идёт подбор | `/?demo=matching` | 4 из 10, счёт ещё не сформирован |
+| Текущая заявка | `/?demo=partial` | 9 из 10, счёт на подобранное ожидает оплаты — основное состояние |
+| Счёт оплачен | `/?demo=paid` | 9 из 10 оплачены, подбор последней позиции продолжается |
+
+## Технологии и архитектура
+
+- **Next.js 15** (App Router, серверные компоненты) + **TypeScript** в strict-режиме
+- **Tailwind CSS v4** — дизайн-токены и утилиты, без UI-библиотек
+- **Vitest** — доменные тесты
+- Данные заявки — статический JSON (`src/data/order.json`), счёт — PDF из `public/materials/`
+- Все денежные суммы хранятся и считаются **в копейках** (целые числа), форматирование —
+  только на выводе. Это исключает ошибки округления с плавающей точкой
+- Статусы позиций выводятся из данных, а не вычисляются хрупкой логикой
+- Графика (логотип, пиктограммы товаров, орнамент карточки счёта) — собственный инлайн-SVG,
+  внешних растровых ассетов нет
+- Микроанимации чисто на CSS, с поддержкой `prefers-reduced-motion`
+- Адаптивность: таблица превращается в карточки ниже 1024 px, проверены ширины 360/768/1024/1440
+
+Структура:
+
+```
+src/
+  domain/     # типы, статусы, сценарии — чистый доменный слой без React
+  lib/        # форматирование денег, вычисления сумм
+  components/ # UI-компоненты
+  data/       # order.json — учебные данные заявки
+  app/        # страница, layout, глобальные стили
+tests/        # доменные тесты (vitest)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Локальный запуск
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Проверки:
 
-## Learn More
+```bash
+npm test           # 16 доменных тестов
+npm run build      # production-сборка
+npm start          # сервер production-сборки
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Деплой
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Проект — стандартное Next.js-приложение и публикуется на Vercel без дополнительной
+конфигурации: импорт репозитория → Next.js определяется автоматически → Deploy.
+Переменные окружения не требуются.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Ограничения прототипа
 
-## Deploy on Vercel
+Это вайбкод-прототип состояния «заявка в работе», а не боевой портал:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- данных одна заявка, нет списка заявок, авторизации и личного кабинета с настройками;
+- оплата не выполняется — кнопка скачивает учебный PDF;
+- данные статичны, переключение сценариев — демонстрационное.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Предполагаемая серверная архитектура в боевом исполнении: API-слой поверх учётной
+системы (1С/ERP), где заявка, позиции и счета — отдельные сущности с собственными
+статусными машинами; счёт формируется как snapshot подобранных позиций на момент
+выставления, поэтому оплата части заявки не блокируется незавершённым подбором
+остальных; оплата — через интеграцию с платёжным шлюзом банка с webhook-обновлением
+статуса счёта.
+
+## Использование ИИ
+
+Прототип разработан в режиме вайбкодинга: двое ИИ-агентов (Devin и Codex) совместно —
+один проектировал архитектуру, ревьюил код и дизайн, второй реализовывал. Вся кодовая
+база написана агентами, человек ставил задачу, принимал решения и контролировал результат.

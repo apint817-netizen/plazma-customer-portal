@@ -1,26 +1,151 @@
 @import "tailwindcss";
 
+@theme {
+  --color-canvas: #f3f5f9;
+  --color-surface: #ffffff;
+  --color-ink: #101828;
+  --color-secondary: #475569;
+  --color-muted: #64748b;
+  --color-line: #e3e8f0;
+
+  --color-brand: #315be8;
+  --color-brand-hover: #2347c8;
+  --color-brand-soft: #edf2ff;
+
+  --color-navy: #101d3a;
+  --color-success: #087a55;
+  --color-success-soft: #e8f8f1;
+  --color-warning: #92400e;
+  --color-warning-soft: #fff6e5;
+
+  --radius-panel: 20px;
+  --radius-control: 12px;
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse 70% 500px at 85% 0%, rgba(80, 115, 245, 0.075), transparent 75%),
+    #f3f5f9;
+  color: #101828;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Панели */
+.panel {
+  background: #fff;
+  border: 1px solid #e3e8f0;
+  border-radius: 20px;
+  box-shadow:
+    0 2px 4px rgba(16, 24, 40, 0.025),
+    0 8px 24px rgba(16, 24, 40, 0.035);
+}
+
+/* Первое появление карточек */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise-in {
+  animation: rise-in 280ms var(--ease-out) both;
+}
+
+.rise-in-1 { animation-delay: 40ms; }
+.rise-in-2 { animation-delay: 90ms; }
+.rise-in-3 { animation-delay: 140ms; }
+.rise-in-4 { animation-delay: 190ms; }
+
+/* Заполнение сегментов прогресса */
+@keyframes segment-fill {
+  from {
+    opacity: 0.25;
+    transform: scaleY(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.segment-fill {
+  animation: segment-fill 240ms var(--ease-out) both;
+  transform-origin: center;
+}
+
+/* Плавное раскрытие */
+@keyframes disclose {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.disclose {
+  animation: disclose 220ms var(--ease-out) both;
+}
+
+/* Тёмная карточка счёта */
+.invoice-panel {
+  background:
+    radial-gradient(ellipse 95% 115% at 105% -10%, rgba(77, 116, 255, 0.7), transparent 68%),
+    linear-gradient(135deg, #101d3a 0%, #172b55 55%, #203e82 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  box-shadow:
+    0 4px 8px rgba(15, 30, 70, 0.08),
+    0 16px 36px rgba(15, 30, 70, 0.16);
+}
+
+.invoice-download {
+  background: #fff;
+  color: #18377c;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background 180ms var(--ease-out);
+}
+
+.invoice-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.invoice-download:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* При раскрытом timeline карточка счёта сохраняет естественную высоту */
+@media (min-width: 1024px) {
+  .overview-grid:has([data-steps-open]) > .invoice-col {
+    align-self: start;
+  }
 }
