@@ -103,7 +103,7 @@ export function InvoiceCard({
 
         <div className="mt-auto pt-4">
           <a
-            href={invoice.url}
+            href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${invoice.url}`}
             download={`Счёт-${invoice.number}.pdf`}
             className="invoice-download inline-flex w-full items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold min-h-[48px] focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-white"
           >

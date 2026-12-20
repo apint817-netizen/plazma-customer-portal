@@ -1,0 +1,63 @@
+Uploading…
+Inspect         https://vercel.com/sarkis-projects-29635ad7/plazma-customer-portal/6XKKQocPFDQTeNoxEwLurqBrDQD5
+Production      https://plazma-customer-portal-kcm5e9gzb-sarkis-projects-29635ad7.vercel.app
+Queued… (uploading 3.4s)
+Building… (queued 1.9s)
+Aliasing… (building 42.2s)
+▲ Aliased         https://plazma-customer-portal.vercel.app
+{
+  "status": "ok",
+  "deployment": {
+    "id": "dpl_6XKKQocPFDQTeNoxEwLurqBrDQD5",
+    "url": "https://plazma-customer-portal-kcm5e9gzb-sarkis-projects-29635ad7.vercel.app",
+    "productionUrl": "https://plazma-customer-portal.vercel.app",
+    "inspectorUrl": "https://vercel.com/sarkis-projects-29635ad7/plazma-customer-portal/6XKKQocPFDQTeNoxEwLurqBrDQD5",
+    "readyState": "READY",
+    "target": "production",
+    "environment": "production",
+    "deploymentApiUrl": "https://api.vercel.com/v13/deployments/dpl_6XKKQocPFDQTeNoxEwLurqBrDQD5",
+    "buildMachine": {
+      "cores": 2,
+      "memory": 8192,
+      "machine": "basic",
+      "selectionType": "fixed",
+      "selectionSource": "plan-default"
+    },
+    "deploymentProtection": [
+      "vercel_authentication"
+    ]
+  },
+  "stages": [
+    {
+      "name": "uploading",
+      "durationMs": 3393
+    },
+    {
+      "name": "queued",
+      "durationMs": 1852
+    },
+    {
+      "name": "building",
+      "durationMs": 42176
+    },
+    {
+      "name": "aliasing",
+      "durationMs": 3
+    }
+  ],
+  "message": "Deployment plazma-customer-portal-kcm5e9gzb-sarkis-projects-29635ad7.vercel.app ready. Production URL: https://plazma-customer-portal.vercel.app",
+  "next": [
+    {
+      "command": "vercel git connect --no-color",
+      "when": "Automatically deploy changes on every push"
+    },
+    {
+      "command": "vercel curl https://plazma-customer-portal.vercel.app",
+      "when": "Verify deployment, including when Deployment Protection is enabled"
+    },
+    {
+      "command": "vercel inspect plazma-customer-portal-kcm5e9gzb-sarkis-projects-29635ad7.vercel.app --no-color",
+      "when": "Inspect deployment"
+    }
+  ]
+}
